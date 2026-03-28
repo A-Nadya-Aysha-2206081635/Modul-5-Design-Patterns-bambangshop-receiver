@@ -59,14 +59,14 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   Open another new terminal, edit `ROCKET_PORT` in `.env` to `8003`, then execute `cargo run`.
 
 ## Mandatory Checklists (Subscriber)
--   [ ] Clone https://gitlab.com/ichlaffterlalu/bambangshop-receiver to a new repository.
+-   [V] Clone https://gitlab.com/ichlaffterlalu/bambangshop-receiver to a new repository.
 -   **STAGE 1: Implement models and repositories**
-    -   [ ] Commit: `Create Notification model struct.`
-    -   [ ] Commit: `Create SubscriberRequest model struct.`
-    -   [ ] Commit: `Create Notification database and Notification repository struct skeleton.`
-    -   [ ] Commit: `Implement add function in Notification repository.`
-    -   [ ] Commit: `Implement list_all_as_string function in Notification repository.`
-    -   [ ] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
+    -   [V] Commit: `Create Notification model struct.`
+    -   [V] Commit: `Create SubscriberRequest model struct.`
+    -   [V] Commit: `Create Notification database and Notification repository struct skeleton.`
+    -   [V] Commit: `Implement add function in Notification repository.`
+    -   [V] Commit: `Implement list_all_as_string function in Notification repository.`
+    -   [V] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
 -   **STAGE 3: Implement services and controllers**
     -   [ ] Commit: `Create Notification service struct skeleton.`
     -   [ ] Commit: `Implement subscribe function in Notification service.`
@@ -85,5 +85,9 @@ This is the place for you to write reflections:
 ### Mandatory (Subscriber) Reflections
 
 #### Reflection Subscriber-1
+
+1.  Kita tidak memakai Mutex<> karena Mutex<> hanya mengizinkan satu *thread* berjalan dalam satu waktu untuk mengakses data, sedangkan RwLock<> dapat menjalankan banyak *thread* bersamaan untuk membaca atau satu *writer* eksklusif. Dalam kasus Subscriber, bisanya hanya membaca notifikasi, sehingga lebih efisien menggunakan RwLock<> dalam implementasi ini.
+
+2.  Pemakaian lazy_static diperlukan untuk men-*delay* inisialisasi variabel hingga waktunya perlu diakses selama *runtime*. Dalam Java, *developer* harus mengingat untuk mensinkronisasi sistemnya sendiri. Rust tidak mempercayai penggunaan static mut kecuali dengan di-blok unsafe{}. Dengan ini, static mut harus di-*wrap* dengan Mutex atau RwLock agar dipastikan tidak akan terjadi *data races*.
 
 #### Reflection Subscriber-2
