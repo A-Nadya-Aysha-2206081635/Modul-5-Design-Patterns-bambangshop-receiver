@@ -68,16 +68,16 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [V] Commit: `Implement list_all_as_string function in Notification repository.`
     -   [V] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
 -   **STAGE 3: Implement services and controllers**
-    -   [ ] Commit: `Create Notification service struct skeleton.`
-    -   [ ] Commit: `Implement subscribe function in Notification service.`
-    -   [ ] Commit: `Implement subscribe function in Notification controller.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification service.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification controller.`
-    -   [ ] Commit: `Implement receive_notification function in Notification service.`
-    -   [ ] Commit: `Implement receive function in Notification controller.`
-    -   [ ] Commit: `Implement list_messages function in Notification service.`
-    -   [ ] Commit: `Implement list function in Notification controller.`
-    -   [ ] Write answers of your learning module's "Reflection Subscriber-2" questions in this README.
+    -   [V] Commit: `Create Notification service struct skeleton.`
+    -   [V] Commit: `Implement subscribe function in Notification service.`
+    -   [V] Commit: `Implement subscribe function in Notification controller.`
+    -   [V] Commit: `Implement unsubscribe function in Notification service.`
+    -   [V] Commit: `Implement unsubscribe function in Notification controller.`
+    -   [V] Commit: `Implement receive_notification function in Notification service.`
+    -   [V] Commit: `Implement receive function in Notification controller.`
+    -   [V] Commit: `Implement list_messages function in Notification service.`
+    -   [V] Commit: `Implement list function in Notification controller.`
+    -   [V] Write answers of your learning module's "Reflection Subscriber-2" questions in this README.
 
 ## Your Reflections
 This is the place for you to write reflections:
@@ -91,3 +91,9 @@ This is the place for you to write reflections:
 2.  Pemakaian lazy_static diperlukan untuk men-*delay* inisialisasi variabel hingga waktunya perlu diakses selama *runtime*. Dalam Java, *developer* harus mengingat untuk mensinkronisasi sistemnya sendiri. Rust tidak mempercayai penggunaan static mut kecuali dengan di-blok unsafe{}. Dengan ini, static mut harus di-*wrap* dengan Mutex atau RwLock agar dipastikan tidak akan terjadi *data races*.
 
 #### Reflection Subscriber-2
+
+1.  Ya, saya mengulik sedikit src/lib.rs. Dari sini saya jadi tahu bagaimana Rust memisahkan logika *library*-nya dari *binary* yang *excecutable*-nya. Saya jadi lebih paham struktur modul ini dan kenapa menyimpan logika utamanya di *library* *crate* membuat kodenya lebih mudah untuk dites.
+
+2.  Menambah Subscribers merupakan *task* yang cukup mudah karena hanya perlu meregister *subscriber* barunya dan kode Publisher tidak tersentuh, karena ia hanya berinteraksi dengan *endpoints*. Tetapi jika ingin menambah Publisher baru, *instance* yang baru perlu ruang memorinya sendiri dan tidak bisa membagi memori yang sama.
+
+3.  Saya belum coba.
